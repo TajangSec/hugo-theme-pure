@@ -618,7 +618,7 @@ npm run css  →  npm run encrypt  →  hugo  →  pagefind
 
 ### Markdown 渲染钩子
 
-`themes/pure/layouts/_default/_markup/` 下的钩子逐一对齐了原版的 rehype/remark 插件：
+`themes/pure/layouts/_markup/` 下的钩子逐一对齐了原版的 rehype/remark 插件：
 
 | 钩子 | 对应原版 | 作用 |
 | --- | --- | --- |
