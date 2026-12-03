@@ -20,7 +20,7 @@
   {{- $encrypted := ne ($page.Params.password | default "") "" -}}
   <section
     id="comments"
-    class="mt-10 border-t pt-8 text-foreground{{ if $encrypted }} hidden{{ end }}"
+    class="mt-10 pt-8 text-foreground{{ if $encrypted }} hidden{{ end }}"
     data-comments-locked="{{ if $encrypted }}true{{ else }}false{{ end }}"
     data-pagefind-ignore
   >

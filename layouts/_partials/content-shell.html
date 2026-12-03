@@ -37,8 +37,12 @@
   <div class="min-w-48 basis-60">{{ .bottomSidebar | safeHTML }}</div>
 </div>
 
+{{- $hasComments := false -}}
+{{- with .comments }}{{ $hasComments = true }}{{ end -}}
 {{ partial "back-to-top.html" (dict
   "header" "content-header"
   "content" "content"
-  "otherIcons" (.otherIcons | default true))
+  "otherIcons" (.otherIcons | default true)
+  "page" .page
+  "hasComments" $hasComments)
 }}

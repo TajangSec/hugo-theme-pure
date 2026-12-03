@@ -2,6 +2,9 @@
        Params: header (id), content (id), needPercent (bool), otherIcons (bool) */ -}}
 {{- $needPercent := true -}}
 {{- if isset . "needPercent" }}{{ $needPercent = .needPercent }}{{ end -}}
+{{- $page := .page -}}
+{{- $hasComments := .hasComments | default false -}}
+{{- $commentsLocked := and $hasComments $page (ne ($page.Params.password | default "") "") -}}
 <div
   class="z-10 md:z-50 group fixed bottom-8 end-4 transition-all flex flex-col gap-y-4 sm:end-8"
   id="action-buttons"
@@ -35,4 +38,14 @@
       {{ partial "icon.html" (dict "name" "up" "class" "top-icon group-[.ended]:opacity-100") }}
     </button>
   </scroll-button>
+  {{- if $hasComments }}
+    <button
+      aria-label="Jump to comments"
+      class="size-10 flex items-center justify-center rounded-full border-2 border-transparent bg-muted text-muted-foreground duration-300 hover:border-border/75 sm:size-12{{ if $commentsLocked }} hidden{{ end }}"
+      id="to-comments-btn"
+      data-comments-locked="{{ if $commentsLocked }}true{{ else }}false{{ end }}"
+    >
+      {{ partial "icon.html" (dict "name" "message-circle") }}
+    </button>
+  {{- end }}
 </div>

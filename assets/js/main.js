@@ -287,6 +287,24 @@ class ScrollBtn extends HTMLElement {
 
     this.scrollBtn?.addEventListener('click', this)
 
+    /* Jump to the comments section (only rendered when Waline is enabled). */
+    this.commentsBtn = document.getElementById('to-comments-btn')
+    this.commentsBtn?.addEventListener('click', () => {
+      document.getElementById('comments')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+    if (this.commentsBtn?.dataset.commentsLocked === 'true') {
+      const revealCommentsBtn = () => {
+        this.commentsBtn.classList.remove('hidden')
+        this.commentsBtn.dataset.commentsLocked = 'false'
+      }
+      const decrypted = document.getElementById('decrypted-content')
+      if (decrypted && !decrypted.classList.contains('hidden') && decrypted.innerText.length > 0) {
+        revealCommentsBtn()
+      } else {
+        window.addEventListener('pure:content-injected', revealCommentsBtn, { once: true })
+      }
+    }
+
     if (this.targetHeader) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {

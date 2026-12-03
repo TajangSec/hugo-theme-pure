@@ -696,6 +696,7 @@ starlight-tabs {
    ==========================================================================
    将 Waline 的颜色、圆角与边框映射到主题 token，明暗模式自动跟随。 */
 #comments {
+  scroll-margin-top: 6rem;
   --waline-font-size: 0.9375rem;
   --waline-theme-color: hsl(var(--primary));
   --waline-active-color: hsl(var(--primary) / 0.85);
@@ -729,4 +730,12 @@ starlight-tabs {
 #comments .wl-editor:focus,
 #comments .wl-input:focus {
   background: hsl(var(--muted));
+}
+/* Waline 默认把表单文字缩到 0.625em,在中文界面里偏小;
+   这里恢复为可读字号,同时避免 iOS 对小于 16px 的输入框自动放大。 */
+#comments .wl-header label,
+#comments .wl-header input,
+#comments .wl-input,
+#comments .wl-editor {
+  font-size: 0.8125rem;
 }
