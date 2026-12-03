@@ -1,0 +1,113 @@
+{{- /* Waline comments for blog posts.
+
+       Config:
+         [params.waline]
+           serverURL = 'https://your-waline.vercel.app'
+           title = '评论'
+           lang = 'zh-CN'
+
+       Per page: `comment: false` hides the section. Encrypted posts keep the
+       section hidden until the content is unlocked. */ -}}
+{{- $page := .page -}}
+{{- $waline := site.Params.waline | default dict -}}
+{{- $server := $waline.serverURL | default "" -}}
+{{- $enabled := true -}}
+{{- if isset $page.Params "comment" }}{{ $enabled = $page.Params.comment }}{{ end -}}
+{{- if and $server $enabled -}}
+  {{- $title := $waline.title | default "Comments" -}}
+  {{- $lang := $waline.lang | default "zh-CN" -}}
+  {{- $cdn := replaceRE "/+$" "" (site.Params.npmCDN | default "https://cdn.jsdelivr.net/npm") -}}
+  {{- $encrypted := ne ($page.Params.password | default "") "" -}}
+  <section
+    id="comments"
+    class="mt-10 border-t pt-8 text-foreground{{ if $encrypted }} hidden{{ end }}"
+    data-comments-locked="{{ if $encrypted }}true{{ else }}false{{ end }}"
+    data-pagefind-ignore
+  >
+    <h2 class="mb-6 text-xl font-medium">{{ $title }}</h2>
+    <div id="waline"></div>
+    <noscript>
+      <p class="text-sm text-muted-foreground">Comments require JavaScript.</p>
+    </noscript>
+  </section>
+  <link rel="stylesheet" href="{{ printf "%s/@waline/client@3/dist/waline.css" $cdn }}" />
+  <script type="module">
+    (() => {
+      const section = document.getElementById('comments')
+      if (!section) return
+
+      let started = false
+      const unlock = () => {
+        if (section.dataset.commentsLocked !== 'true') return
+        section.classList.remove('hidden')
+        section.dataset.commentsLocked = 'false'
+      }
+
+      const load = async () => {
+        if (started) return
+        started = true
+        try {
+          const { init } = await import(
+            {{ printf "%s/@waline/client@3/dist/waline.js" $cdn | jsonify | safeJS }}
+          )
+          init({
+            el: '#waline',
+            serverURL: {{ $server | jsonify | safeJS }},
+            lang: {{ $lang | jsonify | safeJS }},
+            dark: 'html.dark',
+            login: 'enable',
+            meta: ['nick', 'mail', 'link'],
+            requiredMeta: ['nick', 'mail'],
+            pageview: false,
+            reaction: false,
+            search: false,
+            imageUploader: false
+          })
+        } catch (err) {
+          started = false
+          console.error('Waline failed to load:', err)
+        }
+      }
+
+      const start = () => {
+        if (section.dataset.commentsLocked === 'true') return
+        if (!('IntersectionObserver' in window)) {
+          load()
+          return
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              observer.disconnect()
+              load()
+            }
+          },
+          { rootMargin: '300px' }
+        )
+        observer.observe(section)
+      }
+
+      const decrypted = document.getElementById('decrypted-content')
+      const alreadyUnlocked =
+        decrypted && !decrypted.classList.contains('hidden') && decrypted.innerText.length > 0
+
+      if (section.dataset.commentsLocked === 'true') {
+        if (alreadyUnlocked) {
+          unlock()
+          start()
+        } else {
+          window.addEventListener(
+            'pure:content-injected',
+            () => {
+              unlock()
+              start()
+            },
+            { once: true }
+          )
+        }
+      } else {
+        start()
+      }
+    })()
+  </script>
+{{- end -}}

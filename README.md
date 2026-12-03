@@ -341,6 +341,23 @@ themes/pure/static/fonts/
 搜索用 [Pagefind](https://pagefind.app/)，无需配置；`npm run build` 会自动建立索引。
 开发模式下搜索页会显示 “Dev mode, the search is disabled.”，与原版一致。
 
+### 评论（Waline）
+
+在站点配置中填写 Waline 服务地址：
+
+```toml
+[params.waline]
+  serverURL = 'https://your-waline.vercel.app'
+  title = '评论'        # 可选，默认 Comments
+  lang = 'zh-CN'        # 可选
+```
+
+- 文章页会自动在底部挂载 Waline，单篇可用 front matter `comment: false` 关闭；
+- 加密文章在解锁后才显示评论区；
+- 评论区懒加载：滚动到附近时才请求 Waline 脚本；
+- 明暗主题跟随站点的 `html.dark` 自动切换；
+- 服务端部署见 [Waline 文档](https://waline.js.org/)。
+
 ---
 
 ## 写作
@@ -648,9 +665,6 @@ npm run css  →  npm run encrypt  →  hugo  →  pagefind
 
 **尚未移植**
 
-- **Waline 评论**：文章页底部的评论组件（原版 `src/components/waline/`）。
-  主题已经预留了文章底部的位置；接入 Waline 只需在 `blog/single.html` 的 `bottom` 里
-  加上官方脚本片段。
 - **文档区 `/docs`**：原版有独立的左侧树形导航 + 右侧 TOC + 独立 RSS 的文档集合。
 - **GitHub 活动图 / Substats 社交统计**：原版关于页的第三方卡片。
 - **Pagefind 标签筛选 UI**：`data-pagefind-filter="tag"` 属性已输出，索引里也建好了

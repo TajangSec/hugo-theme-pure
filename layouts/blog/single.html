@@ -23,6 +23,7 @@
 
   {{- $bottom := partial "copyright.html" (dict "page" $page "class" "") -}}
   {{- $bottom = printf "%s%s" $bottom (partial "article-bottom.html" (dict "page" $page "class" "mt-3 sm:mt-6")) -}}
+  {{- $comments := partial "comments.html" (dict "page" $page) -}}
 
   {{ partial "content-shell.html" (dict
     "page" $page
@@ -31,6 +32,7 @@
     "header" (partial "hero.html" (dict "page" $page))
     "body" $body
     "bottom" $bottom
+    "comments" $comments
     )
   }}
 {{ end }}

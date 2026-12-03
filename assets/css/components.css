@@ -690,3 +690,43 @@ starlight-tabs {
 #content.first-heading > h2:first-child {
   margin-top: 0;
 }
+
+/* ==========================================================================
+   [Comments] Waline
+   ==========================================================================
+   将 Waline 的颜色、圆角与边框映射到主题 token，明暗模式自动跟随。 */
+#comments {
+  --waline-font-size: 0.9375rem;
+  --waline-theme-color: hsl(var(--primary));
+  --waline-active-color: hsl(var(--primary) / 0.85);
+  --waline-color: hsl(var(--foreground));
+  --waline-bg-color: hsl(var(--background));
+  --waline-bg-color-light: hsl(var(--muted));
+  --waline-bg-color-hover: hsl(var(--muted));
+  --waline-border-color: hsl(var(--border));
+  --waline-disable-bg-color: hsl(var(--muted));
+  --waline-disable-color: hsl(var(--muted-foreground));
+  --waline-info-bg-color: hsl(var(--muted));
+  --waline-info-color: hsl(var(--muted-foreground));
+  --waline-border: 1px solid hsl(var(--border));
+  --waline-avatar-radius: 9999px;
+  --waline-badge-color: hsl(var(--primary));
+  --waline-box-shadow: none;
+}
+#comments .wl-panel {
+  margin: 0;
+  border-radius: 0.75rem;
+}
+#comments .wl-btn {
+  border-radius: 0.5rem;
+}
+#comments .wl-btn.primary {
+  color: hsl(var(--primary-foreground));
+}
+#comments .wl-card {
+  border-bottom-color: hsl(var(--border));
+}
+#comments .wl-editor:focus,
+#comments .wl-input:focus {
+  background: hsl(var(--muted));
+}

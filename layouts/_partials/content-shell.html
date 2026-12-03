@@ -30,7 +30,10 @@
 </main>
 
 <div class="bottom mt-6 items-start gap-x-10 md:flex">
-  <div class="flex-1 text-muted-foreground md:min-w-[50ch]">{{ .bottom | safeHTML }}</div>
+  <div class="flex-1 text-muted-foreground md:min-w-[50ch]">
+    {{ .bottom | safeHTML }}
+    {{- with .comments }}{{ . | safeHTML }}{{ end }}
+  </div>
   <div class="min-w-48 basis-60">{{ .bottomSidebar | safeHTML }}</div>
 </div>
 
