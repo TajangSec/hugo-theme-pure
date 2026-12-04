@@ -4,20 +4,25 @@
 {{- $page := .page -}}
 {{- $back := .back | default "/" -}}
 {{- $prose := site.Params.typography.class | default "prose text-base" -}}
+{{- /* Encrypted posts keep an empty sidebar as the mount point for the TOC
+       that is injected after unlocking. */ -}}
+{{- $showSidebar := or .sidebar (and $page (ne ($page.Params.password | default "") "")) -}}
 {{ partial "button.html" (dict "title" "Back" "href" $back "variant" "back") }}
 <main class="mt-6 items-start gap-x-10 md:flex">
-  <aside
-    class="animate top-20 min-w-48 basis-60 overflow-y-scroll max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-xl"
-    style="height:calc(100vh - 7rem);"
-    id="sidebar"
-  >
-    {{ .sidebar | safeHTML }}
-  </aside>
-  <div
-    id="sidebar-shade"
-    class="fixed top-0 start-0 w-full h-full"
-    style="display:none;background-color:#00000091;z-index:31"
-  ></div>
+  {{- if $showSidebar }}
+    <aside
+      class="animate top-20 min-w-48 basis-60 overflow-y-scroll max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-xl"
+      style="height:calc(100vh - 7rem);"
+      id="sidebar"
+    >
+      {{ .sidebar | safeHTML }}
+    </aside>
+    <div
+      id="sidebar-shade"
+      class="fixed top-0 start-0 w-full h-full"
+      style="display:none;background-color:#00000091;z-index:31"
+    ></div>
+  {{- end }}
 
   <article data-pagefind-body class="min-w-0 grow">
     <div id="content-header" class="animate">{{ .header | safeHTML }}</div>
@@ -39,10 +44,12 @@
 
 {{- $hasComments := false -}}
 {{- with .comments }}{{ $hasComments = true }}{{ end -}}
+{{- $commentsButton := true -}}
+{{- if isset . "commentsButton" }}{{ $commentsButton = .commentsButton }}{{ end -}}
 {{ partial "back-to-top.html" (dict
   "header" "content-header"
   "content" "content"
   "otherIcons" (.otherIcons | default true)
   "page" .page
-  "hasComments" $hasComments)
+  "hasComments" (and $hasComments $commentsButton))
 }}

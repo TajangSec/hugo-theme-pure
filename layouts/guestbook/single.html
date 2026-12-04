@@ -1,0 +1,42 @@
+{{- /* Guestbook page.
+
+       Create `content/guestbook/index.md` and enable Waline via
+       `[params.waline]`; the page content is used as the introduction above
+       the message board.
+
+       Set `[params.guestbook] enable = false` to close the board and hide the
+       navigation entry. Per page, `comment: false` also hides the board. */ -}}
+{{ define "main" }}
+  {{- $page := . -}}
+  {{- $enabled := true -}}
+  {{- with site.Params.guestbook -}}
+    {{- if isset . "enable" }}{{ $enabled = .enable }}{{ end -}}
+  {{- end -}}
+
+  {{- $body := $page.Content -}}
+  {{- $comments := "" -}}
+  {{- if $enabled -}}
+    {{- $commentTitle := $page.Params.commentTitle | default "留言" -}}
+    {{- $locale := dict
+      "comment" "条留言"
+      "placeholder" "写下你的留言，或者只是打个招呼…"
+      "sofa" "还没有留言，来留下第一条吧。"
+      "submit" "发送留言"
+    -}}
+    {{- $comments = partial "comments.html" (dict "page" $page "title" $commentTitle "locale" $locale) -}}
+  {{- else -}}
+    {{- $body = printf "%s%s" $page.Content `<div class="mt-8 rounded-xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground">留言板暂未开放，欢迎先看看其他页面。</div>` | safeHTML -}}
+  {{- end -}}
+
+  {{ partial "content-shell.html" (dict
+    "page" $page
+    "back" ($page.Params.back | default "/")
+    "sidebar" ""
+    "header" (partial "common-header.html" (dict "page" $page))
+    "body" $body
+    "comments" $comments
+    "commentsButton" false
+    "otherIcons" false
+    )
+  }}
+{{ end }}

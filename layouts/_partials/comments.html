@@ -1,4 +1,9 @@
-{{- /* Waline comments for blog posts.
+{{- /* Waline comments for blog posts and standalone pages such as the guestbook.
+
+       Params:
+         page    current page
+         title   optional heading override
+         locale  optional Waline UI string overrides
 
        Config:
          [params.waline]
@@ -14,8 +19,9 @@
 {{- $enabled := true -}}
 {{- if isset $page.Params "comment" }}{{ $enabled = $page.Params.comment }}{{ end -}}
 {{- if and $server $enabled -}}
-  {{- $title := $waline.title | default "Comments" -}}
+  {{- $title := .title | default $waline.title | default "Comments" -}}
   {{- $lang := $waline.lang | default "zh-CN" -}}
+  {{- $locale := .locale | default dict -}}
   {{- $cdn := replaceRE "/+$" "" (site.Params.npmCDN | default "https://cdn.jsdelivr.net/npm") -}}
   {{- $encrypted := ne ($page.Params.password | default "") "" -}}
   <section
@@ -54,6 +60,9 @@
             el: '#waline',
             serverURL: {{ $server | jsonify | safeJS }},
             lang: {{ $lang | jsonify | safeJS }},
+            {{- with $locale }}
+            locale: {{ . | jsonify | safeJS }},
+            {{- end }}
             dark: 'html.dark',
             login: 'enable',
             meta: ['nick', 'mail', 'link'],

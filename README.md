@@ -358,6 +358,32 @@ themes/pure/static/fonts/
 - 明暗主题跟随站点的 `html.dark` 自动切换；
 - 服务端部署见 [Waline 文档](https://waline.js.org/)。
 
+### 留言板（Guestbook）
+
+在站点配置中控制留言板开关：
+
+```toml
+[params.guestbook]
+  enable = true   # false 关闭留言板，并自动隐藏导航里的 Guestbook
+```
+
+创建 `content/guestbook/index.md`，主题会自动使用留言板布局，把页面正文作为引导语，并在下方挂载 Waline：
+
+```yaml
+---
+title: '留言板'
+description: '留下你的想法，或者只是打个招呼。'
+back: '/'
+commentTitle: '留言'
+---
+
+欢迎来到这里，留下你的想法或打个招呼吧。
+```
+
+- 留言板的评论与其他页面按 URL 分开存储；
+- `comment: false` 可关闭留言板；
+- `commentTitle` 可自定义留言区标题，默认 `留言`。
+
 ---
 
 ## 写作
