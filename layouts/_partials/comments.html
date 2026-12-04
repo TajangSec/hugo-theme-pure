@@ -59,6 +59,7 @@
           init({
             el: '#waline',
             serverURL: {{ $server | jsonify | safeJS }},
+            path: {{ $page.RelPermalink | jsonify | safeJS }},
             lang: {{ $lang | jsonify | safeJS }},
             {{- with $locale }}
             locale: {{ . | jsonify | safeJS }},
