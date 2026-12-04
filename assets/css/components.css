@@ -718,6 +718,10 @@ starlight-tabs {
   margin: 0;
   border-radius: 0.75rem;
 }
+/* 登录后 Waline 会在评论框左侧显示头像，默认 margin:0 会让两者贴在一起。 */
+#comments .wl-login-info + .wl-panel {
+  margin-inline-start: 0.75rem;
+}
 #comments .wl-btn {
   border-radius: 0.5rem;
 }
