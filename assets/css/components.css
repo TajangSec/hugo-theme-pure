@@ -731,6 +731,19 @@ starlight-tabs {
 #comments .wl-card {
   border-bottom-color: hsl(var(--border));
 }
+/* 评论正文里的长链接在移动端不能撑出横向滚动条。 */
+#comments .wl-card,
+#comments .wl-card-item,
+#comments .wl-content {
+  min-width: 0;
+  max-width: 100%;
+}
+#comments .wl-content,
+#comments .wl-content p,
+#comments .wl-content a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 #comments .wl-editor:focus,
 #comments .wl-input:focus {
   background: hsl(var(--muted));
