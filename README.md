@@ -350,6 +350,7 @@ themes/pure/static/fonts/
   serverURL = 'https://your-waline.vercel.app'
   title = '评论'        # 可选，默认 Comments
   lang = 'zh-CN'        # 可选
+  pow = true            # 可选：匿名评论 PoW；服务端需配置 POW_SECRET
 ```
 
 - 文章页会自动在底部挂载 Waline，单篇可用 front matter `comment: false` 关闭；

@@ -21,6 +21,7 @@
 {{- if and $server $enabled -}}
   {{- $title := .title | default $waline.title | default "Comments" -}}
   {{- $lang := $waline.lang | default "zh-CN" -}}
+  {{- $pow := $waline.pow | default false -}}
   {{- $locale := .locale | default dict -}}
   {{- $cdn := replaceRE "/+$" "" (site.Params.npmCDN | default "https://cdn.jsdelivr.net/npm") -}}
   {{- $encrypted := ne ($page.Params.password | default "") "" -}}
@@ -135,6 +136,7 @@
             {{- end }}
             dark: 'html.dark',
             login: 'enable',
+            pow: {{ $pow | jsonify | safeJS }},
             meta: ['nick', 'mail', 'link'],
             requiredMeta: ['nick', 'mail'],
             pageview: false,
